@@ -1,0 +1,3 @@
+{{- /* Turns a static path like "img/a b.png" into a safe URL. */ -}}
+{{- $p := . | relURL -}}
+{{- return (replace $p " " "%20" | safeURL) -}}

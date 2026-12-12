@@ -1,0 +1,5 @@
+<div class="bd-tags">
+  {{ $stack := .Params.stack | default (first 3 .Params.tags) }}
+  {{ range $stack }}<span class="bd-tag">{{ . }}</span>{{ end }}
+  {{ with .Params.cost }}<span class="bd-cost">{{ . }}</span>{{ end }}
+</div>

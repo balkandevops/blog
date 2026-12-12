@@ -1,0 +1,15 @@
+# Projects shown on the homepage and /projects/.
+# Fields: name, pitch, stack, diagram (path under static/), writeup (site path), repo (optional, only public repos)
+- name: mcp-vps
+  pitch: MCP servers for Claude, always on, on one k3s box.
+  stack: [k3s, ArgoCD, MCP]
+  diagram: img/mcp-homelab/argocd-garmin-mcp.png
+  writeup: /posts/mcp-servers-on-k3s-behind-cloudflare/
+- name: budget-sms
+  pitch: Bank SMS in, categorized budget out. No bank API needed.
+  stack: [FastAPI, k3s, Haiku]
+- name: helm-patterns
+  pitch: Three ways to ship Helm charts, and where each one breaks.
+  stack: [Helm, ArgoCD, Terraform]
+  diagram: img/helm-deployment-structure/argocd-gitops-k8s.png
+  writeup: /posts/helm-deployment-patterns/

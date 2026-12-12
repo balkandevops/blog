@@ -1,0 +1,8 @@
+{{ $img := .Params.diagram | default (.Params.cover.image | default "") }}
+<div class="bd-thumb">
+  {{ with $img }}
+    <img src="{{ partial "notebook/img-url.html" . }}" alt="{{ $.Title }}" loading="lazy">
+  {{ else }}
+    diagram
+  {{ end }}
+</div>

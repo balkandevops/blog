@@ -1,6 +1,8 @@
 ---
 title: "MLflow on Kubernetes: why the community chart is not enough"
 date: 2026-06-18
+stack: [MLflow, Helm, AKS]
+diagram: "img/mlflow-arch/ML Flow Argocd.png"
 tags: ["mlflow", "kubernetes", "aks", "helm", "argocd", "external-secrets", "platform-engineering", "mlops"]
 draft: false
 summary: "The community MLflow chart is great for a demo and useless for production. It knows nothing about your Key Vault, your Workload Identity, your Traefik ingress, or your certs. Here is the layered Helm pattern I run instead, where the open source chart stays untouched and your cloud specifics live in a thin layer on top. Plus the one missing package that breaks Workload Identity on day one."
