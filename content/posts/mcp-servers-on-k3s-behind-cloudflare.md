@@ -1,6 +1,10 @@
 ---
 title: "Running my MCP servers for Claude on a k3s homelab"
 date: 2026-12-11
+stack: [k3s, ArgoCD, MCP, Contabo]
+cost: "€9.10 / month"
+pitch: "Always on MCP servers for Claude, on one small VPS. k3s, ArgoCD, everything in git."
+diagram: "img/mcp-homelab/argocd-garmin-mcp.png"
 draft: false
 author: Ivan Gjakovikj
 description: "Two dead laptop drives later, my homelab moved to a €9 VPS running k3s and ArgoCD. It runs my MCP servers for Claude, budgeting apps and scraping automation, all from git. Plus why I didn't just use Cloudflare Containers."

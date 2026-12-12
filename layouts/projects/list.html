@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="bd-home">
+  <section class="bd-section bd-hero">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="bd-bio">{{ . }}</div>{{ end }}
+    {{ partial "notebook/projects.html" . }}
+  </section>
+</div>
+{{ end }}

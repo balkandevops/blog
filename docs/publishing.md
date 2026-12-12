@@ -53,3 +53,16 @@ weight: 1            # pin a post to the top of the list
 - Use lowercase, hyphen-separated filenames (`my-post.md`, not `MyPost.md`)
 - `date` must be set or the post won't appear in the listing
 - No affiliate links, no sponsored content
+
+## Homepage card fields (optional)
+
+The homepage shows each post as a card. These fields shape the card:
+
+```yaml
+stack: [k3s, ArgoCD]          # small tags on the card, defaults to the first 3 tags
+cost: "€9.10 / month"         # green cost tag, only if the post has a running cost
+pitch: "One line under the title on the featured card."
+diagram: "img/my-post/diagram.png"  # card thumbnail, falls back to cover.image
+```
+
+Projects live in `data/projects.yaml`. The "currently building" line is `notebook.now` in `config/_default/params.toml`.

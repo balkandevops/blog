@@ -1,6 +1,8 @@
 ---
 title: "Taming Azure AI Foundry with LiteLLM: budgets and key rotation"
 date: 2026-06-07
+stack: [LiteLLM, Azure, AI Foundry]
+diagram: "img/litellm-virtual-key-overview.png"
 tags: ["litellm", "azure", "azure-ai-foundry", "llmops", "platform-engineering", "kubernetes"]
 draft: false
 summary: "Azure AI Foundry is amazing until you have to manage it for more than one team. Here is how LiteLLM became the gateway that fixed my key sprawl, capped everyone's spend, and turned key rotation from a fire drill into a thirty second job."

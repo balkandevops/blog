@@ -1,0 +1,26 @@
+<div class="bd-grid">
+  {{ range hugo.Data.projects }}
+    <div class="bd-card">
+      <div class="bd-thumb">
+        {{ with .diagram }}
+          <img src="{{ partial "notebook/img-url.html" . }}" alt="" loading="lazy">
+        {{ else }}
+          diagram soon
+        {{ end }}
+      </div>
+      <div class="bd-project-name">{{ .name }}</div>
+      <p class="bd-desc">{{ .pitch }}</p>
+      {{ with .stack }}
+        <div class="bd-tags">{{ range . }}<span class="bd-tag">{{ . }}</span>{{ end }}</div>
+      {{ end }}
+      <div class="bd-links">
+        {{ with .repo }}<a class="bd-link" href="{{ . }}">repo</a>{{ end }}
+        {{ with .writeup }}
+          <a class="bd-link" href="{{ . | relURL }}">write up</a>
+        {{ else }}
+          <span class="bd-soon">write up soon</span>
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+</div>

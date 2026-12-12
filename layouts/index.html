@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $posts = $posts.ByDate.Reverse }}
+<div class="bd-home">
+
+  <section class="bd-hero">
+    <div class="bd-kicker"><span>$</span> cat about.txt</div>
+    <h1>{{ site.Params.description | default site.Title }}</h1>
+    <div class="bd-bio">{{ .Content }}</div>
+    <div class="bd-row">
+      {{ with site.Params.notebook.now }}
+        <div class="bd-now"><span class="bd-dot"></span><span class="bd-label">currently building:</span> <span>{{ . }}</span></div>
+      {{ end }}
+      {{ range site.Params.Author.links }}
+        {{ range $name, $url := . }}
+          <a class="bd-link" href="{{ $url | relURL }}">{{ $name }}</a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="bd-section">
+    <div class="bd-section-head">
+      <h2><span class="bd-hash">#</span> build log</h2>
+      <a class="bd-more" href="{{ "posts/" | relLangURL }}">all posts</a>
+    </div>
+
+    {{ with index $posts 0 }}
+      <article class="bd-card bd-feature">
+        <a class="bd-thumb" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+          {{ $img := .Params.diagram | default (.Params.cover.image | default "") }}
+          {{ with $img }}<img src="{{ partial "notebook/img-url.html" . }}" alt="" loading="eager">{{ else }}diagram{{ end }}
+        </a>
+        <div class="bd-body">
+          <div class="bd-meta"><span class="bd-latest">latest</span> · {{ .Date | time.Format ":date_medium" }} · {{ .ReadingTime }} min read</div>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          {{ with .Params.pitch }}<p class="bd-desc">{{ . }}</p>{{ end }}
+          {{ partial "notebook/post-tags.html" . }}
+        </div>
+      </article>
+    {{ end }}
+
+    {{ $rest := after 1 $posts }}
+    {{ with first 6 $rest }}
+      <div class="bd-grid">
+        {{ range . }}
+          <article class="bd-card">
+            {{ partial "notebook/post-thumb.html" . }}
+            <div class="bd-meta">{{ .Date | time.Format ":date_medium" }} · {{ .ReadingTime }} min read</div>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            {{ partial "notebook/post-tags.html" . }}
+          </article>
+        {{ end }}
+      </div>
+    {{ end }}
+  </section>
+
+  {{ with hugo.Data.projects }}
+    <section class="bd-section" id="projects">
+      <h2><span class="bd-hash">#</span> projects</h2>
+      {{ partial "notebook/projects.html" $ }}
+    </section>
+  {{ end }}
+
+</div>
+{{ end }}
