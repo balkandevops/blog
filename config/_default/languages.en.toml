@@ -9,7 +9,7 @@ title = "BalkanDevOps"
   isoCode = "en"
   rtl = false
   dateFormat = "2 January 2006"
-  description = "Kubernetes, cloud-native infra, and the bits the docs leave out."
+  description = "Ivan Gjakovikj's notes on Kubernetes, cloud native infra, and the bits the docs leave out."
 
 [params.author]
   name = "Ivan Gjakovikj"
