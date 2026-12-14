@@ -1,0 +1,23 @@
+{{/* Person structured data on the homepage and About page, so Google can tie the blog, GitHub and LinkedIn to one name. */}}
+{{ if or .IsHome (eq .Section "about") }}
+  {{ with .Site.Params.Author }}
+    {{ $sameAs := slice }}
+    {{ range .links }}
+      {{ range $platform, $url := . }}
+        {{ if strings.HasPrefix $url "https://" }}{{ $sameAs = $sameAs | append $url }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ $person := dict
+      "@context" "https://schema.org"
+      "@type" "Person"
+      "name" .name
+      "url" site.Home.Permalink
+      "jobTitle" "Platform and DevOps engineer"
+      "worksFor" (dict "@type" "Organization" "name" "Semansys")
+      "address" (dict "@type" "PostalAddress" "addressLocality" "Skopje" "addressCountry" "MK")
+      "sameAs" $sameAs
+    }}
+    {{ with .image }}{{ $person = merge $person (dict "image" (printf "%s%s" site.Home.Permalink .)) }}{{ end }}
+    <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+  {{ end }}
+{{ end }}
