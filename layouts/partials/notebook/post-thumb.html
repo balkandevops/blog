@@ -1,8 +1,9 @@
+{{/* Card thumbnail that links to the post. nozoom keeps Blowfish's image zoom from catching the click. */}}
 {{ $img := .Params.diagram | default (.Params.cover.image | default "") }}
-<div class="bd-thumb">
+<a class="bd-thumb" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
   {{ with $img }}
-    <img src="{{ partial "notebook/img-url.html" . }}" alt="{{ $.Title }}" loading="lazy">
+    <img class="nozoom" src="{{ partial "notebook/img-url.html" . }}" alt="{{ $.Title }}" loading="lazy">
   {{ else }}
     diagram
   {{ end }}
-</div>
+</a>

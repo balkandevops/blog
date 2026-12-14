@@ -1,13 +1,13 @@
 <div class="bd-grid">
   {{ range hugo.Data.projects }}
     <div class="bd-card">
-      <div class="bd-thumb">
-        {{ with .diagram }}
-          <img src="{{ partial "notebook/img-url.html" . }}" alt="" loading="lazy">
-        {{ else }}
-          diagram soon
-        {{ end }}
-      </div>
+      {{ $thumb := "" }}
+      {{ with .diagram }}{{ $thumb = printf `<img class="nozoom" src="%s" alt="" loading="lazy">` (partial "notebook/img-url.html" .) }}{{ else }}{{ $thumb = "diagram soon" }}{{ end }}
+      {{ with .writeup }}
+        <a class="bd-thumb" href="{{ . | relURL }}">{{ $thumb | safeHTML }}</a>
+      {{ else }}
+        <div class="bd-thumb">{{ $thumb | safeHTML }}</div>
+      {{ end }}
       <div class="bd-project-name">{{ .name }}</div>
       <p class="bd-desc">{{ .pitch }}</p>
       {{ with .stack }}
