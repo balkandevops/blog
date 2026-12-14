@@ -29,7 +29,7 @@
       <article class="bd-card bd-feature">
         <a class="bd-thumb" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
           {{ $img := .Params.diagram | default (.Params.cover.image | default "") }}
-          {{ with $img }}<img src="{{ partial "notebook/img-url.html" . }}" alt="" loading="eager">{{ else }}diagram{{ end }}
+          {{ with $img }}<img class="nozoom" src="{{ partial "notebook/img-url.html" . }}" alt="" loading="eager">{{ else }}diagram{{ end }}
         </a>
         <div class="bd-body">
           <div class="bd-meta"><span class="bd-latest">latest</span> · {{ .Date | time.Format ":date_medium" }} · {{ .ReadingTime }} min read</div>
